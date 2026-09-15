@@ -39,7 +39,7 @@ export default function Navigation() {
         <Link href="/" className="nav__logo">
           <Image
             src="/images/Parents and past litters/Logo image.svg"
-            alt="Heritage Hill Aussies"
+            alt="Exceptional Aussie Shepherds"
             width={150}
             height={150}
             className="nav__logo-img"

@@ -10,7 +10,7 @@ export default function Footer() {
             <Link href="/" className="nav__logo">
               <Image
                 src="/images/Parents and past litters/Logo image.svg"
-                alt="Heritage Hill Aussies"
+                alt="Exceptional Aussie Shepherds"
                 width={150}
                 height={150}
                 className="nav__logo-img"
@@ -47,7 +47,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="footer__bottom">
-          <p>&copy; {new Date().getFullYear()} Heritage Hill Aussies. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Exceptional Aussie Shepherds. All rights reserved.</p>
           <p>
             <Link href="/terms">Terms</Link> &middot;{' '}
             <Link href="/privacy">Privacy</Link>

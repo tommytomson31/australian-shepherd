@@ -2,12 +2,12 @@ import ContactForm from '@/components/ContactForm';
 import JsonLd from '@/components/JsonLd';
 import { faqPageSchema, webPageSchema } from '@/lib/schema';
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://heritagehillaussies.com';
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://exceptionalaussieshepherds.com';
 
 export const metadata = {
   title: 'Contact Us',
   description:
-    'Get in touch with Heritage Hill Aussies. Inquire about available Australian Shepherd puppies, upcoming litters, shipping, and adoption process.',
+    'Get in touch with Exceptional Aussie Shepherds. Inquire about available Australian Shepherd puppies, upcoming litters, shipping, and adoption process.',
   alternates: { canonical: `${baseUrl}/contact` },
 };
 
@@ -44,7 +44,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
     CONTACT_FAQS.map((f) => ({ question: f.q, answer: f.a }))
   );
   const webPage = webPageSchema({
-    name: 'Contact Us | Heritage Hill Aussies',
+    name: 'Contact Us | Exceptional Aussie Shepherds',
     description: metadata.description,
     path: '/contact',
     breadcrumbs,

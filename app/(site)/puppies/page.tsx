@@ -13,7 +13,7 @@ interface Puppy {
   images: string[];
 }
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://heritagehillaussies.com';
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://exceptionalaussieshepherds.com';
 
 export const metadata = {
   title: 'Available Puppies',

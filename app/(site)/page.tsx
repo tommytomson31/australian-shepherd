@@ -43,7 +43,7 @@ export default async function HomePage() {
   const testimonial = testimonials[0];
 
   const homePageSchema = webPageSchema({
-    name: 'Australian Shepherd Puppies | Heritage Hill Aussies',
+    name: 'Australian Shepherd Puppies | Exceptional Aussie Shepherds',
     description:
       'Premier Australian Shepherd breeder. Family-raised puppies with champion bloodlines, health guarantees and lifetime support.',
     path: '/',
@@ -115,7 +115,7 @@ export default async function HomePage() {
               <span className="section-label">Welcome</span>
               <h2>A Tradition of Excellence in Australian Shepherd Breeding</h2>
               <p>
-                For over 15 years, Heritage Hill Aussies has been a family-owned
+                For over 15 years, Exceptional Aussie Shepherds has been a family-owned
                 and operated breeding program dedicated to producing exceptional
                 Australian Shepherds. Our commitment to ethical breeding
                 practices, health testing, and early socialization sets us apart.
@@ -130,7 +130,7 @@ export default async function HomePage() {
             <div className="intro__image">
               <Image
                 src="/images/Parents and past litters/first section image.jpg"
-                alt="Heritage Hill Aussies - Our Australian Shepherds"
+                alt="Exceptional Aussie Shepherds - Our Australian Shepherds"
                 width={500}
                 height={400}
                 style={{
@@ -149,7 +149,7 @@ export default async function HomePage() {
       <section className="section features">
         <div className="container">
           <div className="section-header fade-in">
-            <span className="section-label">Why Heritage Hill</span>
+            <span className="section-label">Why Exceptional Aussie Shepherds</span>
             <h2>Why Choose Us</h2>
           </div>
           <div className="features__grid">
@@ -159,7 +159,7 @@ export default async function HomePage() {
               { icon: '✦', title: 'Potty Trained & Ready', desc: 'Basic house training and thorough socialization are started before your puppy goes home, giving you a head start on a smooth transition.' },
               { icon: '★', title: 'Lifetime Breeder Support', desc: "Our relationship with you doesn't end at pickup. We provide guidance and support for the entire life of your puppy, whenever you need it." },
               { icon: '✦', title: 'Champion Bloodlines', desc: 'Carefully selected genetics from champion lines ensure your puppy has the best foundation for health, temperament, and conformation.' },
-              { icon: '✓', title: 'Complete Documentation', desc: 'Vaccination papers, medical records, and a written health guarantee are provided with every Heritage Hill puppy.' },
+              { icon: '✓', title: 'Complete Documentation', desc: 'Vaccination papers, medical records, and a written health guarantee are provided with every Exceptional Aussie Shepherds puppy.' },
             ].map((feature, i) => (
               <div key={i} className="features__card fade-in">
                 <span className="features__icon">{feature.icon}</span>

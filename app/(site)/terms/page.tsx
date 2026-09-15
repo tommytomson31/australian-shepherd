@@ -1,9 +1,9 @@
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://heritagehillaussies.com';
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://exceptionalaussieshepherds.com';
 
 export const metadata = {
   title: 'Terms of Service',
   description:
-    'Terms of service for Heritage Hill Aussies website and puppy adoption process.',
+    'Terms of service for Exceptional Aussie Shepherds website and puppy adoption process.',
   alternates: { canonical: `${baseUrl}/terms` },
 };
 
@@ -22,7 +22,7 @@ export default function TermsPage() {
 
           <h2>Agreement to Terms</h2>
           <p>
-            By accessing and using the Heritage Hill Aussies website, you accept
+            By accessing and using the Exceptional Aussie Shepherds website, you accept
             and agree to be bound by the terms and provisions of this agreement.
           </p>
 
@@ -36,7 +36,7 @@ export default function TermsPage() {
           <h2>Intellectual Property</h2>
           <p>
             All content on this website, including text, images, logos, and
-            design, is the property of Heritage Hill Aussies and is protected
+            design, is the property of Exceptional Aussie Shepherds and is protected
             by copyright laws.
           </p>
 
@@ -49,7 +49,7 @@ export default function TermsPage() {
 
           <h2>Limitation of Liability</h2>
           <p>
-            Heritage Hill Aussies shall not be liable for any indirect,
+            Exceptional Aussie Shepherds shall not be liable for any indirect,
             incidental, special, or consequential damages arising from the use
             of this website.
           </p>

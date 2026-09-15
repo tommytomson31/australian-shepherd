@@ -1,5 +1,5 @@
 // ============================================
-// HERITAGE HILL AUSSIES
+// EXCEPTIONAL AUSSIE SHEPHERDS
 // Main JavaScript
 // ============================================
 
@@ -221,7 +221,7 @@ function initContactAndUI() {
               subject: subjectLabel,
               puppyInterest: puppyInterest,
               message: message,
-              _subject: 'Heritage Hill Aussies: ' + (subjectLabel || 'Contact form')
+              _subject: 'Exceptional Aussie Shepherds: ' + (subjectLabel || 'Contact form')
             })
           });
           if (res.ok) {
@@ -246,9 +246,9 @@ function initContactAndUI() {
 
       // Fallback: open mailto
       const to = 'aussiepuppies06@gmail.com';
-      const subject = `Heritage Hill Aussies Inquiry: ${subjectLabel}`.replace(/\s+/g, ' ').trim();
+      const subject = `Exceptional Aussie Shepherds Inquiry: ${subjectLabel}`.replace(/\s+/g, ' ').trim();
       const body = [
-        '--- Heritage Hill Aussies - Contact Form ---',
+        '--- Exceptional Aussie Shepherds - Contact Form ---',
         '',
         `Name: ${first} ${last}`,
         `Email: ${email}`,

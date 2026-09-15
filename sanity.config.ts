@@ -7,8 +7,8 @@ const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!;
 const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || 'production';
 
 export default defineConfig({
-  name: 'heritage-hill-aussies',
-  title: 'Heritage Hill Aussies CMS',
+  name: 'exceptional-aussie-shepherds',
+  title: 'Exceptional Aussie Shepherds CMS',
   projectId,
   dataset,
   basePath: '/studio',

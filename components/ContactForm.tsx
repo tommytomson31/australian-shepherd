@@ -31,7 +31,7 @@ export default function ContactForm({ puppyFromUrl = '' }: ContactFormProps) {
 
     const subjectSelect = form.querySelector<HTMLSelectElement>('#subject');
     const subjectLabel = subjectSelect?.options[subjectSelect.selectedIndex]?.text ?? '';
-    payload._subject = `Heritage Hill Aussies: ${subjectLabel || 'Contact form'}`;
+    payload._subject = `Exceptional Aussie Shepherds: ${subjectLabel || 'Contact form'}`;
 
     if (FORMSPREE_ID) {
       setSubmitState('sending');
@@ -61,9 +61,9 @@ export default function ContactForm({ puppyFromUrl = '' }: ContactFormProps) {
       const phone = payload.phone ?? '';
       const puppyInterest = payload.puppyInterest ?? 'Not specified';
       const message = payload.message ?? '';
-      const subject = `Heritage Hill Aussies Inquiry: ${subjectLabel}`.trim();
+      const subject = `Exceptional Aussie Shepherds Inquiry: ${subjectLabel}`.trim();
       const body = [
-        '--- Heritage Hill Aussies - Contact Form ---',
+        '--- Exceptional Aussie Shepherds - Contact Form ---',
         '',
         `Name: ${first} ${last}`,
         `Email: ${email}`,

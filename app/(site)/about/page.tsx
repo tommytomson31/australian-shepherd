@@ -1,12 +1,12 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://heritagehillaussies.com';
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://exceptionalaussieshepherds.com';
 
 export const metadata = {
   title: 'About Us',
   description:
-    'Learn about Heritage Hill Aussies — a family-owned Australian Shepherd breeder dedicated to raising healthy, well-socialized puppies with champion bloodlines.',
+    'Learn about Exceptional Aussie Shepherds — a family-owned Australian Shepherd breeder dedicated to raising healthy, well-socialized puppies with champion bloodlines.',
   alternates: { canonical: `${baseUrl}/about` },
 };
 
@@ -17,7 +17,7 @@ export default function AboutPage() {
       <section className="page-hero">
         <div className="page-hero__content">
           <span className="section-label">Our Story</span>
-          <h1>About Heritage Hill Aussies</h1>
+          <h1>About Exceptional Aussie Shepherds</h1>
           <p>A family tradition of breeding exceptional Australian Shepherds</p>
         </div>
       </section>
@@ -30,13 +30,13 @@ export default function AboutPage() {
               <span className="section-label">Our Story</span>
               <h2>A Passion for Australian Shepherds</h2>
               <p>
-                Heritage Hill Aussies began over 15 years ago with our love for
+                Exceptional Aussie Shepherds began over 15 years ago with our love for
                 the Australian Shepherd breed. What started as a family passion
                 has grown into a dedicated breeding program focused on producing
                 healthy, well-tempered puppies.
               </p>
               <p>
-                Every puppy born at Heritage Hill is raised in our family home,
+                Every puppy born at Exceptional Aussie Shepherds is raised in our family home,
                 surrounded by children, other pets, and all the sounds of a busy
                 household. This early socialization is crucial in developing
                 confident, adaptable companions.
@@ -50,7 +50,7 @@ export default function AboutPage() {
             <div className="split__media">
               <Image
                 src="/images/Parents and past litters/About us image.jpg"
-                alt="Heritage Hill Aussies - Our family and Australian Shepherds"
+                alt="Exceptional Aussie Shepherds - Our family and Australian Shepherds"
                 width={500}
                 height={400}
                 style={{
@@ -168,7 +168,7 @@ export default function AboutPage() {
           <div className="cta-block">
             <h2>Ready to Meet Your New Best Friend?</h2>
             <p>
-              We&apos;d love to welcome you to the Heritage Hill family. Contact us
+              We&apos;d love to welcome you to the Exceptional Aussie Shepherds family. Contact us
               to learn about available puppies or upcoming litters.
             </p>
             <div className="cta-block__actions">

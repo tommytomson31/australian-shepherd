@@ -40,12 +40,12 @@ export async function generateMetadata({ params }: PageProps) {
 
   if (!page) {
     return {
-      title: 'Page Not Found | Heritage Hill Aussies',
+      title: 'Page Not Found | Exceptional Aussie Shepherds',
     };
   }
 
   return {
-    title: page.seo?.metaTitle || `${page.title} | Heritage Hill Aussies`,
+    title: page.seo?.metaTitle || `${page.title} | Exceptional Aussie Shepherds`,
     description: page.seo?.metaDescription,
   };
 }

@@ -1,5 +1,5 @@
 export const metadata = {
-  title: 'Heritage Hill Aussies - Content Studio',
+  title: 'Exceptional Aussie Shepherds - Content Studio',
   description: 'Manage your website content',
 };
 

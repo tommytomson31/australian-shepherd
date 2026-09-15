@@ -26,14 +26,14 @@ const cormorant = Cormorant_Garamond({
 });
 
 const baseUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://heritagehillaussies.com';
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://exceptionalaussieshepherds.com';
 
 /** SOP 4.2: Title 55–60 chars, primary keyword near front, brand at end. */
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: 'Australian Shepherd Puppies | Heritage Hill Aussies',
-    template: '%s | Heritage Hill Aussies',
+    default: 'Australian Shepherd Puppies | Exceptional Aussie Shepherds',
+    template: '%s | Exceptional Aussie Shepherds',
   },
   description:
     'Premier Australian Shepherd breeder. Family-raised puppies with champion bloodlines, health guarantees & lifetime support. View available puppies.',
@@ -41,16 +41,16 @@ export const metadata: Metadata = {
     'Australian Shepherd puppies',
     'Aussie breeder',
     'Australian Shepherd breeder',
-    'Heritage Hill Aussies',
+    'Exceptional Aussie Shepherds',
   ],
-  authors: [{ name: 'Heritage Hill Aussies', url: baseUrl }],
-  creator: 'Heritage Hill Aussies',
+  authors: [{ name: 'Exceptional Aussie Shepherds', url: baseUrl }],
+  creator: 'Exceptional Aussie Shepherds',
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: baseUrl,
-    siteName: 'Heritage Hill Aussies',
-    title: 'Australian Shepherd Puppies | Heritage Hill Aussies',
+    siteName: 'Exceptional Aussie Shepherds',
+    title: 'Australian Shepherd Puppies | Exceptional Aussie Shepherds',
     description:
       'Premier Australian Shepherd breeder. Family-raised puppies with champion bloodlines, health guarantees & lifetime support.',
     images: [
@@ -58,13 +58,13 @@ export const metadata: Metadata = {
         url: `${baseUrl}/images/Parents%20and%20past%20litters/Hero%20Image.jpg`,
         width: 1200,
         height: 630,
-        alt: 'Heritage Hill Aussies – Australian Shepherd puppies',
+        alt: 'Exceptional Aussie Shepherds – Australian Shepherd puppies',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Australian Shepherd Puppies | Heritage Hill Aussies',
+    title: 'Australian Shepherd Puppies | Exceptional Aussie Shepherds',
     description:
       'Premier Australian Shepherd breeder. Family-raised puppies with health guarantees & lifetime support.',
   },

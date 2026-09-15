@@ -4,7 +4,7 @@
  * LocalBusiness (where applicable), FAQPage, Speakable for AEO/GEO.
  */
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://heritagehillaussies.com';
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://exceptionalaussieshepherds.com';
 
 export interface BreadcrumbItem {
   name: string;
@@ -16,7 +16,7 @@ export function organizationSchema(sameAs?: string[]) {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     '@id': `${BASE_URL}/#organization`,
-    name: 'Heritage Hill Aussies',
+    name: 'Exceptional Aussie Shepherds',
     url: BASE_URL,
     logo: `${BASE_URL}/images/Parents and past litters/Hero Image.jpg`,
     description:
@@ -32,7 +32,7 @@ export function websiteSchema() {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     '@id': `${BASE_URL}/#website`,
-    name: 'Heritage Hill Aussies',
+    name: 'Exceptional Aussie Shepherds',
     url: BASE_URL,
     publisher: { '@id': `${BASE_URL}/#organization` },
     potentialAction: {
@@ -51,7 +51,7 @@ export function localBusinessSchema(sameAs?: string[]) {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     '@id': `${BASE_URL}/#localbusiness`,
-    name: 'Heritage Hill Aussies',
+    name: 'Exceptional Aussie Shepherds',
     description:
       'Family-owned Australian Shepherd breeder. Health guarantees, champion bloodlines, lifetime support.',
     url: BASE_URL,

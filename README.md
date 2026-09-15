@@ -1,6 +1,6 @@
-# Heritage Hill Aussies - Website
+# Exceptional Aussie Shepherds - Website
 
-A modern Next.js website for Heritage Hill Aussies with Sanity.io CMS integration for easy content management.
+A modern Next.js website for Exceptional Aussie Shepherds with Sanity.io CMS integration for easy content management.
 
 ## Features
 
