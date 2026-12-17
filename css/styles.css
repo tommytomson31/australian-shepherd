@@ -739,6 +739,21 @@ p { margin-bottom: 1rem; font-size: 1.05rem; }
 }
 .puppy-card:hover .puppy-card__image { transform: scale(1.04); }
 .puppy-card--unavailable:hover .puppy-card__image { transform: scale(1.02); }
+.puppy-card__video {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  display: block;
+  background: #000;
+}
+.puppy-gallery__dot--video {
+  width: 18px;
+  height: 8px;
+  border-radius: 4px;
+}
+.puppy-gallery__dot--video.puppy-gallery__dot--active {
+  width: 22px;
+}
 
 .puppy-card__badge {
   position: absolute;

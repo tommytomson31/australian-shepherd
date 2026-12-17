@@ -274,10 +274,10 @@ function initContactAndUI() {
 
   // --- Puppy Card Image Gallery (click, tap, swipe to cycle) ---
   document.querySelectorAll('.puppy-gallery').forEach(gallery => {
-    const images = gallery.querySelectorAll('.puppy-card__image');
+    const slides = gallery.querySelectorAll('.puppy-card__image, .puppy-card__video');
     const dots = gallery.querySelectorAll('.puppy-gallery__dot');
     let current = 0;
-    const total = images.length;
+    const total = slides.length;
 
     if (total <= 1) return;
 
@@ -293,14 +293,23 @@ function initContactAndUI() {
     gallery.appendChild(hint);
 
     // Hide all but first
-    images.forEach((img, i) => {
-      if (i > 0) img.style.display = 'none';
+    slides.forEach((slide, i) => {
+      if (i > 0) slide.style.display = 'none';
     });
 
-    const showImage = (index) => {
+    const showSlide = (index) => {
       current = ((index % total) + total) % total;
-      images.forEach((img, i) => {
-        img.style.display = i === current ? 'block' : 'none';
+      slides.forEach((slide, i) => {
+        const visible = i === current;
+        slide.style.display = visible ? 'block' : 'none';
+        if (slide.tagName === 'VIDEO') {
+          if (visible) {
+            slide.play().catch(() => {});
+          } else {
+            slide.pause();
+            slide.currentTime = 0;
+          }
+        }
       });
       dots.forEach((dot, i) => {
         dot.classList.toggle('puppy-gallery__dot--active', i === current);
@@ -309,19 +318,19 @@ function initContactAndUI() {
       hint.classList.add('puppy-gallery__hint--dismissed');
     };
 
-    showImage(0);
+    showSlide(0);
 
     dots.forEach((dot, i) => {
       dot.addEventListener('click', (e) => {
         e.stopPropagation();
-        showImage(i);
+        showSlide(i);
       });
     });
 
-    // Click/tap image to advance
+    // Click/tap to advance — but not when clicking video controls
     gallery.addEventListener('click', (e) => {
-      if (!e.target.closest('.puppy-gallery__dot')) {
-        showImage(current + 1);
+      if (!e.target.closest('.puppy-gallery__dot') && e.target.tagName !== 'VIDEO') {
+        showSlide(current + 1);
       }
     });
 
@@ -335,8 +344,8 @@ function initContactAndUI() {
       const touchEndX = e.changedTouches[0].clientX;
       const delta = touchStartX - touchEndX;
       if (Math.abs(delta) >= SWIPE_THRESHOLD) {
-        if (delta > 0) showImage(current + 1);
-        else showImage(current - 1);
+        if (delta > 0) showSlide(current + 1);
+        else showSlide(current - 1);
       }
     }, { passive: true });
   });
