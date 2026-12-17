@@ -9,6 +9,7 @@ import fs from 'fs';
 import path from 'path';
 
 const IMAGE_EXTENSIONS = new Set(['.jpg', '.jpeg', '.png', '.gif', '.webp']);
+const VIDEO_EXTENSIONS = new Set(['.mp4', '.mov', '.webm']);
 const SKIP_FOLDERS = new Set(['parents and past litters']);
 const PUPPY_STATUS_OVERRIDES: Record<string, 'available' | 'reserved' | 'sold'> = {
   kate: 'available',
@@ -28,6 +29,11 @@ export interface PuppyFromFolder {
 function isImageFile(filename: string): boolean {
   const ext = path.extname(filename).toLowerCase();
   return IMAGE_EXTENSIONS.has(ext);
+}
+
+function isVideoFile(filename: string): boolean {
+  const ext = path.extname(filename).toLowerCase();
+  return VIDEO_EXTENSIONS.has(ext);
 }
 
 /** Parse reserved/sold folder: "Reserved", "Reserved 1", "Sold", "Sold - Name", etc. */
@@ -93,17 +99,21 @@ export function getPuppiesFromImageFolders(): PuppyFromFolder[] {
       if (SKIP_FOLDERS.has(folderName.toLowerCase())) continue;
 
       const folderPath = path.join(imagesDir, folderName);
-      const files = fs.readdirSync(folderPath).filter((f) => {
+      const allFiles = fs.readdirSync(folderPath).filter((f) => {
         const full = path.join(folderPath, f);
-        return fs.statSync(full).isFile() && isImageFile(f);
+        return fs.statSync(full).isFile();
       });
+      const imageFiles = allFiles.filter(isImageFile);
+      const videoFiles = allFiles.filter(isVideoFile).sort();
 
-      if (files.length === 0) continue;
+      if (imageFiles.length === 0) continue;
 
       const basePath = '/images/' + folderName;
-      const imageUrls = files.map((f) => `${basePath}/${f}`);
-      const mainFile = files.find((f) => path.basename(f, path.extname(f)).toLowerCase() === 'main');
+      const imageUrls = imageFiles.map((f) => `${basePath}/${f}`);
+      const videoUrls = videoFiles.map((f) => `${basePath}/${f}`);
+      const mainFile = imageFiles.find((f) => path.basename(f, path.extname(f)).toLowerCase() === 'main');
       const mainImage = mainFile ? `${basePath}/${mainFile}` : imageUrls[0];
+      const allSlideUrls = [...imageUrls, ...videoUrls];
 
       const reservedOrSold = parseReservedOrSoldFolder(folderName);
       if (reservedOrSold) {
@@ -115,7 +125,7 @@ export function getPuppiesFromImageFolders(): PuppyFromFolder[] {
           price: 0,
           status: reservedOrSold.status,
           mainImage,
-          images: imageUrls,
+          images: allSlideUrls,
         });
         continue;
       }
@@ -131,7 +141,7 @@ export function getPuppiesFromImageFolders(): PuppyFromFolder[] {
         price: parsed.price,
         status: PUPPY_STATUS_OVERRIDES[parsed.name.toLowerCase()] || 'available',
         mainImage,
-        images: imageUrls,
+        images: allSlideUrls,
       });
     }
 

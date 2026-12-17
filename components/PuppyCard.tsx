@@ -6,6 +6,11 @@ import { useState, useEffect } from 'react';
 import { PLACEHOLDER_IMAGE_DATA_URI } from '@/sanity/lib/fallbackPuppies';
 
 const FALLBACK_IMAGE_PATH = '/images/Parents and past litters/first section image.jpg';
+const VIDEO_EXTENSIONS = new Set(['.mp4', '.mov', '.webm']);
+function isVideoUrl(url: string): boolean {
+  const ext = url.split('?')[0].split('.').pop()?.toLowerCase();
+  return ext ? VIDEO_EXTENSIONS.has('.' + ext) : false;
+}
 
 interface PuppyCardProps {
   name: string;
@@ -31,6 +36,7 @@ export default function PuppyCard({
   const [currentIndex, setCurrentIndex] = useState(0);
   const [imageError, setImageError] = useState(false);
   const displayUrl = imageError ? PLACEHOLDER_IMAGE_DATA_URI : allSlides[currentIndex];
+  const isCurrentVideo = isVideoUrl(allSlides[currentIndex]);
   const hasMultiple = allSlides.length > 1;
   const goPrev = () => { setImageError(false); setCurrentIndex((i) => (i === 0 ? allSlides.length - 1 : i - 1)); };
   const goNext = () => { setImageError(false); setCurrentIndex((i) => (i === allSlides.length - 1 ? 0 : i + 1)); };
@@ -45,30 +51,41 @@ export default function PuppyCard({
   return (
     <div className={`puppy-card ${isUnavailable ? 'puppy-card--unavailable' : ''}`}>
       <div className="puppy-card__image-wrapper puppy-card__image-wrapper--gallery">
-        {status === 'available' ? (
+        {isCurrentVideo ? (
+          <video
+            key={currentIndex}
+            src={displayUrl}
+            className="puppy-card__video"
+            autoPlay
+            muted
+            loop
+            playsInline
+            controls
+          />
+        ) : status === 'available' ? (
           <Link href={`/contact?puppy=${encodeURIComponent(name)}`} className="puppy-card__image-link" aria-label={`Inquire about ${name}`}>
-        <Image
-          key={currentIndex}
-          src={displayUrl}
-          alt={`${name} - Australian Shepherd Puppy (photo ${currentIndex + 1} of ${allSlides.length})`}
-          width={400}
-          height={400}
-          className="puppy-card__image"
-          unoptimized={displayUrl === PLACEHOLDER_IMAGE_DATA_URI || displayUrl.startsWith('/images/')}
-          onError={() => setImageError(true)}
-        />
+            <Image
+              key={currentIndex}
+              src={displayUrl}
+              alt={`${name} - Australian Shepherd Puppy (photo ${currentIndex + 1} of ${allSlides.length})`}
+              width={400}
+              height={400}
+              className="puppy-card__image"
+              unoptimized={displayUrl === PLACEHOLDER_IMAGE_DATA_URI || displayUrl.startsWith('/images/')}
+              onError={() => setImageError(true)}
+            />
           </Link>
         ) : (
-        <Image
-          key={currentIndex}
-          src={displayUrl}
-          alt={`${name} - Australian Shepherd Puppy (photo ${currentIndex + 1} of ${allSlides.length})`}
-          width={400}
-          height={400}
-          className="puppy-card__image"
-          unoptimized={displayUrl === PLACEHOLDER_IMAGE_DATA_URI || displayUrl.startsWith('/images/')}
-          onError={() => setImageError(true)}
-        />
+          <Image
+            key={currentIndex}
+            src={displayUrl}
+            alt={`${name} - Australian Shepherd Puppy (photo ${currentIndex + 1} of ${allSlides.length})`}
+            width={400}
+            height={400}
+            className="puppy-card__image"
+            unoptimized={displayUrl === PLACEHOLDER_IMAGE_DATA_URI || displayUrl.startsWith('/images/')}
+            onError={() => setImageError(true)}
+          />
         )}
         <span className={`puppy-card__badge badge badge--${status}`}>
           {statusLabels[status]}
@@ -102,14 +119,14 @@ export default function PuppyCard({
               <span aria-hidden>›</span>
             </button>
             <div className="puppy-gallery__nav" role="tablist" aria-label="Photo dots">
-              {allSlides.map((_, i) => (
+              {allSlides.map((slide, i) => (
                 <button
                   key={i}
                   type="button"
                   role="tab"
                   aria-selected={i === currentIndex}
-                  aria-label={`Photo ${i + 1}`}
-                  className={`puppy-gallery__dot ${i === currentIndex ? 'puppy-gallery__dot--active' : ''}`}
+                  aria-label={isVideoUrl(slide) ? `Video ${i + 1}` : `Photo ${i + 1}`}
+                  className={`puppy-gallery__dot ${isVideoUrl(slide) ? 'puppy-gallery__dot--video' : ''} ${i === currentIndex ? 'puppy-gallery__dot--active' : ''}`}
                   onClick={(e) => { e.stopPropagation(); setCurrentIndex(i); setImageError(false); }}
                 />
               ))}
